@@ -3,18 +3,12 @@ import { authService } from "../services/auth.service.js";
 import { env } from "../config/env.js";
 
 export const register = asyncHandler(async (req, res) => {
-  try {
-    const { email, password } = req.body; // Extract email and password from body
-    const user = await authService.register({ email, password });
-    res.status(201).json({
-      status: "Register Succesfully",
-    });
-  } catch (error) {
-    res.status(400).json({
-      status: "error",
-      message: error.message,
-    });
-  }
+  const { email, password } = req.body;
+  const user = await authService.register({ email, password });
+  res.status(201).json({
+    status: "Register Successfully",
+    "created-user": user,
+  });
 });
 
 export const login = asyncHandler(async (req, res) => {
