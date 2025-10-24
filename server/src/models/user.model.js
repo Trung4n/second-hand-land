@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 
+import bcrypt from "bcryptjs"; // Password hashing
+
 const userSchema = new mongoose.Schema(
   {
     mail: { type: String, required: true, unique: true },
@@ -7,7 +9,11 @@ const userSchema = new mongoose.Schema(
     lastName: { type: String },
     password: { type: String, required: true },
     status: { type: String, enum: ["active", "inactive"], default: "active" },
-    role: { type: String, enum: ["customer", "admin"], default: "user" },
+    role: {
+      type: String,
+      enum: ["customer", "admin", "user"],
+      default: "user",
+    }, //* Add user into enum set
     // last login, created at, updated at will be handled by timestamps
   },
   { timestamps: true, discriminatorKey: "role" }

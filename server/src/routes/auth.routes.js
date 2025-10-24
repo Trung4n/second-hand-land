@@ -1,5 +1,5 @@
 import { Router } from "express";
-// import {register,...} from "../controllers/auth.controller.js";
+import { register, changePassword } from "../controllers/auth.controller.js";
 
 export const router = Router();
 
@@ -10,3 +10,11 @@ export const router = Router();
 // router post /forgot-password
 // Example:
 // router.post("/register", <middleware> ,register);
+
+//-----------------TranGiaKiet------------------//
+// Complete register route
+router.post("/register", register);
+
+// Complete change-password route
+router.post("/change-password", changePassword);
+//----------------------------------------------//
