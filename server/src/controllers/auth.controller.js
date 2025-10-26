@@ -21,6 +21,6 @@ export const changePassword = asyncHandler(async (req, res) => {
 
 export const forgotPassword = asyncHandler(async (req, res) => {
   // YOUR CODE HERE
-  //-----------------TranGiaKiet------------------//
-  //----------------------------------------------//
+  const { email } = req.body;
+  await authService.forgotPassword({ email });
 });

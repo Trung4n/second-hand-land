@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { User } from "../models/user.model.js";
 import { signToken } from "../utils/jwt.js";
 import { AppError } from "../utils/AppError.js";
@@ -33,3 +34,23 @@ export const authService = {
     //----------------------------------------------//
   },
 };
+=======
+import { User } from "../models/user.model.js";
+import { signToken } from "../utils/jwt.js";
+import { AppError } from "../utils/AppError.js";
+
+export const authService = {
+  async register({ email, password }) {
+    // YOUR CODE HERE
+  },
+  async login({ email, password }) {
+    // YOUR CODE HERE
+  },
+  async changePassword({ userId, currentPassword, newPassword }) {
+    // YOUR CODE HERE
+  },
+  async forgotPassword({ email }) {
+    // YOUR CODE HERE
+  },
+};
+>>>>>>> e84db43a603d399231707a80f797671c209922de

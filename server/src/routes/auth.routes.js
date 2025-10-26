@@ -16,3 +16,4 @@ router.post("/register", validateRegister, register);
 
 // Complete change-password route
 router.post("/change-password", changePassword);
+

@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
-
-import bcrypt from "bcryptjs"; // Password hashing
+import bcrypt from "bcryptjs";
 
 const userSchema = new mongoose.Schema(
   {
@@ -9,11 +8,7 @@ const userSchema = new mongoose.Schema(
     lastName: { type: String },
     password: { type: String, required: true },
     status: { type: String, enum: ["active", "inactive"], default: "active" },
-    role: {
-      type: String,
-      enum: ["customer", "admin"],
-      default: "customer",
-    },
+    role: { type: String, enum: ["customer", "admin"], default: "customer" },
     // last login, created at, updated at will be handled by timestamps
   },
   { timestamps: true, discriminatorKey: "role" }
@@ -34,3 +29,4 @@ userSchema.methods.comparePassword = function (pw) {
 };
 
 export const User = mongoose.model("User", userSchema);
+
