@@ -37,7 +37,8 @@ describe("Auth - Register API", () => {
     expect(res.body).toHaveProperty("user");
     expect(res.body.user.mail).toBe("user@example.com");
     expect(res.body.user).not.toHaveProperty("password");
-    expect(res.cookies).toBeDefined();
+    // expect(res.cookies).toBeDefined();
+    expect(res.headers["set-cookie"]).toBeDefined();
   });
   it("Testcase 2: Registration with existing email", async () => {
     const res = await request(app).post("/api/auth/register").send({
@@ -108,7 +109,8 @@ describe("Auth - Register API", () => {
     });
     expect(res.statusCode).toEqual(201);
     expect(res.body.user.mail).toBe("user321@example.com");
-    expect(res.cookies).toBeDefined();
+    // expect(res.cookies).toBeDefined();
+    expect(res.headers["set-cookie"]).toBeDefined();
   });
   it("Testcase 10: Registration with SQL injection attempt", async () => {
     const res = await request(app)
@@ -169,3 +171,14 @@ describe("Auth - Register API", () => {
     expect(failCount).toBe(4);
   });
 });
+
+export const trimRequestBody = (req, res, next) => {
+  if (req.body && typeof req.body === "object") {
+    for (const key in req.body) {
+      if (typeof req.body[key] === "string") {
+        req.body[key] = req.body[key].trim();
+      }
+    }
+  }
+  next();
+};

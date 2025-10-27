@@ -29,4 +29,3 @@ userSchema.methods.comparePassword = function (pw) {
 };
 
 export const User = mongoose.model("User", userSchema);
-

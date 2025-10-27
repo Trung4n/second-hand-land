@@ -1,6 +1,12 @@
 import { Router } from "express";
-import { register, changePassword } from "../controllers/auth.controller.js";
-import { validateRegister } from "../middlewares/auth.middleware.js";
+import {
+  register,
+  changePassword,
+  refreshToken,
+  testToken,
+  logout,
+} from "../controllers/auth.controller.js";
+import { validateRegister, validateToken } from "../middlewares/auth.middleware.js";
 export const router = Router();
 
 // DEFINE ROUTES HERE
@@ -17,3 +23,8 @@ router.post("/register", validateRegister, register);
 // Complete change-password route
 router.post("/change-password", changePassword);
 
+router.post("/refresh-token", refreshToken);
+
+router.post("/test-token", validateToken, testToken);
+
+router.post("/logout", validateToken, logout);
