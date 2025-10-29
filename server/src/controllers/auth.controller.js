@@ -2,7 +2,7 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { authService } from "../services/auth.service.js";
 import { env } from "../config/env.js";
 
-import { signAccessToken, signRefreshToken, verifyToken } from "../utils/jwt.js";
+import { signAccessToken, signRefreshToken } from "../utils/jwt.js";
 
 export const register = asyncHandler(async (req, res) => {
   const { mail, password } = req.body;
@@ -42,6 +42,26 @@ export const login = asyncHandler(async (req, res) => {
   // YOUR CODE HERE
   const { mail, password } = req.body;
   const user = await authService.login({ mail, password });
+
+  const accessToken = signAccessToken({ id: user._id, mail: user.mail }); // Generate Access Token
+  const refreshToken = signRefreshToken({ id: user._id, mail: user.mail }); // Generate Refresh Token
+
+  // Generate Acces Token and set it in HttpOnly cookie
+  res.cookie("accessToken", accessToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    // maxAge: 1 * 60 * 1000,
+  });
+
+  // Generate Refresh Token and set it in HttpOnly cookie
+  res.cookie("refreshToken", refreshToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    // maxAge: 2 * 60 * 1000,
+  });
+
   res.status(200).json({
     message: "Login Successfully",
     user: user,

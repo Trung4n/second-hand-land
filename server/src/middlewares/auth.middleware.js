@@ -1,4 +1,4 @@
-import e from "express";
+// import e from "express";
 import {
   verifyAccessToken,
   verifyToken,
@@ -75,6 +75,13 @@ export const validateToken = (req, res, next) => {
   const accessToken = req.cookies.accessToken;
   const refreshToken = req.cookies.refreshToken;
 
+  // Check if Refresh Token is present
+  // Avoid spam requests without tokens
+  if (!refreshToken) {
+    return res.status(401).json({ message: "Refresh token expired. Please log in again." });
+  }
+
+  // Check and Issued new Access Token if needed
   try {
     // Access Token is still valid
     const Access_decoded = verifyAccessToken(accessToken);
@@ -104,6 +111,8 @@ export const validateToken = (req, res, next) => {
         console.log("New access token issued");
         next();
       } catch (err) {
+        res.clearCookie("accessToken");
+        res.clearCookie("refreshToken");
         // Specify TokenExpiredError
         if (err.name === "TokenExpiredError") {
           return res.status(403).json({
@@ -111,7 +120,7 @@ export const validateToken = (req, res, next) => {
           });
         }
         return res.status(403).json({
-          message: "Invalid refresh token.",
+          message: "Invalid refresh token. Unauthorized access!",
         });
       }
     }

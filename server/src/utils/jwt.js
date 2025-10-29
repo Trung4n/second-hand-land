@@ -38,13 +38,13 @@ export function signToken(payload, expiresIn = "1h") {
   return jwt.sign(payload, env.JWT_SECRET, { expiresIn });
 }
 
-export function signRefreshToken(payload, expiresIn = "2m") {
+export function signRefreshToken(payload, expiresIn = "20s") {
   console.log(env.JWT_REFRESH_SECRET);
   console.log(env.JWT_SECRET);
   return jwt.sign(payload, env.JWT_REFRESH_SECRET, { expiresIn });
 }
 
-export function signAccessToken(payload, expiresIn = "1m") {
+export function signAccessToken(payload, expiresIn = "6s") {
   return jwt.sign(payload, env.JWT_SECRET, { expiresIn });
 }
 
