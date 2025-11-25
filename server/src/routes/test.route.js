@@ -14,7 +14,7 @@ router.get("/ping", (req, res) => {
 
 // test send OTP mail
 router.get("/send-otp", async (req, res) => {
-  await MailService.sendOtp("yourmail@example.com", 111);
+  await MailService.sendOtp("nguyentrungan4993@gmail.com", 111);
   res.json({ ok: true });
 });
 
