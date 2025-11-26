@@ -1,17 +1,23 @@
 /* eslint n/no-process-exit: "off" */
-import { Category } from "../models/category.model.js";
 
-import { connectDB } from "../config/db.js";
-import seedCategories from "./data/category.json" with { type: "json" };
+import { getPool, connectDB } from "../config/database.js";
 import { logger } from "../utils/logger.js";
+import seedCategories from "./data/category.json" with { type: "json" };
 
 export const seed = async () => {
   try {
     await connectDB();
 
-    await Category.deleteMany();
+    let pool = getPool();
+    await pool.request().query("DELETE FROM Categories");
 
-    await Category.insertMany(seedCategories);
+    for (const category of seedCategories) {
+      await pool
+        .request()
+        .input("Name", category.name)
+        .input("Description", category.description ?? undefined)
+        .execute("AddCategory"); // EXEC AddCategory <param_1> , <param_2> , ...
+    }
   } catch (error) {
     logger.error("[SEED] Error", error);
   }

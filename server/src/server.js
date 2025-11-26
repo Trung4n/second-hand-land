@@ -1,12 +1,13 @@
 /* eslint n/no-process-exit: "off" */
 import http from "http";
 import { createApp } from "./app.js";
-import { connectDB, disconnectDB } from "./config/db.js";
+import { initDB, connectDB, disconnectDB } from "./config/database.js";
 import { env } from "./config/env.js";
 import { logger } from "./utils/logger.js";
 
 const bootstrap = async () => {
   await connectDB();
+  await initDB();
   const app = createApp();
   const server = http.createServer(app);
 

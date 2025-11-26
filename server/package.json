@@ -5,12 +5,13 @@
   "type": "module",
   "author": "Nguyen Trung An",
   "contributors": [
-    "Ho Thi Minh Thu",
+    "Nguyen Vu Quoc An",
+    "Nguyen Huy Luong",
     "Tran Gia Kiet"
   ],
   "keywords": [
     "Express",
-    "MongoDB",
+    "SQL Server",
     "Node.js"
   ],
   "license": "MIT",

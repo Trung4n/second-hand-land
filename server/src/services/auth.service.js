@@ -1,4 +1,4 @@
-import { User } from "../models/user.model.js";
+import { User } from "../migrations/user.model.js";
 import { AppError } from "../utils/AppError.js";
 
 export const AuthService = {

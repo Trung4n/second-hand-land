@@ -1,6 +1,6 @@
 [
   {
-    "mail": "an@example.com",
+    "mail": "trung4n@example.com",
     "name": {
       "firstName": "An",
       "lastName": "Nguyen Trung"
@@ -9,6 +9,53 @@
     "role": "admin",
     "password": "111111"
   },
+  {
+    "mail": "ronaldo@example.com",
+    "name": {
+      "lastName": "Ronaldo"
+    },
+    "status": "active",
+    "role": "admin",
+    "password": "6h50"
+  },
+  {
+    "mail": "messi@example.com",
+    "name": {
+      "firstName": "Lionel"
+    },
+    "status": "active",
+    "role": "admin",
+    "password": "iamgoat"
+  },
+  {
+    "mail": "leto@example.com",
+    "status": "active",
+    "role": "admin",
+    "password": "111111"
+  },
+
+  {
+    "mail": "jack97@example.com",
+    "name": {
+      "firstName": "Tuan",
+      "lastName": "Trinh Tran Phuong"
+    },
+    "status": "inactive",
+    "role": "admin",
+    "password": "111111"
+  },
+
+  {
+    "mail": "admin@example.com",
+    "name": {
+      "firstName": "Admin",
+      "lastName": "Toi La"
+    },
+    "status": "inactive",
+    "role": "admin",
+    "password": "111111"
+  },
+
   {
     "mail": "thu@example.com",
     "name": {
@@ -26,6 +73,10 @@
         "text": "Gia Lai, Vietnam",
         "isDefault": true
       }
+    ],
+    "tickets": [
+      { "description": "Unable to reset password" },
+      { "description": "Incorrect item delivered" }
     ]
   },
   {
@@ -44,8 +95,13 @@
       {
         "text": "Phu Yen, Vietnam",
         "isDefault": true
+      },
+      {
+        "text": "TP. Ho Chi Minh, Vietnam",
+        "isDefault": false
       }
-    ]
+    ],
+    "tickets": [{ "description": "Item never arrived" }]
   },
   {
     "mail": "qkiet@example.com",
@@ -61,8 +117,8 @@
     "gender": "male",
     "address": [
       {
-        "text": "Vinh Long, Vietnam",
-        "isDefault": true
+        "text": "TP. Ho Chi Minh, Vietnam",
+        "isDefault": false
       }
     ]
   },
@@ -80,19 +136,32 @@
     "address": [
       {
         "text": "Ca Mau, Vietnam",
-        "isDefault": true
+        "isDefault": false
+      },
+      {
+        "text": "TP. Ho Chi Minh, Vietnam",
+        "isDefault": false
+      },
+      {
+        "text": "Dong Nai, Vietnam",
+        "isDefault": false
       }
+    ],
+    "tickets": [
+      { "description": "Tracking number not working" },
+      { "description": "Unable to update address" },
+      { "description": "Seller not responding" }
     ]
   },
   {
-    "mail": "ronaldo@example.com",
+    "mail": "hluong@example.com",
     "name": {
-      "firstName": "Cristiano",
-      "lastName": "Ronaldo"
+      "firstName": "Luong",
+      "lastName": "Nguyen Huy"
     },
     "status": "active",
     "role": "customer",
-    "password": "ronaldo123",
+    "password": "huyluong123",
     "phone": "0912345678",
     "dateOfBirth": "1985-02-05T00:00:00.000Z",
     "gender": "male",
@@ -104,14 +173,14 @@
     ]
   },
   {
-    "mail": "messi@example.com",
+    "mail": "qan@example.com",
     "name": {
-      "firstName": "Lionel",
-      "lastName": "Messi"
+      "firstName": "An",
+      "lastName": "Nguyen Vu Quoc"
     },
     "status": "active",
     "role": "customer",
-    "password": "messi123",
+    "password": "quocan123",
     "phone": "0923456789",
     "dateOfBirth": "1987-06-24T00:00:00.000Z",
     "gender": "male",
@@ -120,7 +189,8 @@
         "text": "Rosario, Argentina",
         "isDefault": true
       }
-    ]
+    ],
+    "tickets": [{ "description": "Payment method not accepted" }]
   },
   {
     "mail": "taylorswift@example.com",
@@ -128,7 +198,7 @@
       "firstName": "Taylor",
       "lastName": "Swift"
     },
-    "status": "active",
+    "status": "inactive",
     "role": "customer",
     "password": "taylor123",
     "phone": "0934567890",
@@ -150,7 +220,6 @@
     "status": "active",
     "role": "customer",
     "password": "sontung123",
-    "phone": "0945678901",
     "dateOfBirth": "1994-07-05T00:00:00.000Z",
     "gender": "male",
     "address": [
@@ -158,32 +227,23 @@
         "text": "Thai Binh, Vietnam",
         "isDefault": true
       }
-    ]
+    ],
+    "tickets": [{ "description": "Issue with promotional code" }]
   },
   {
     "mail": "justinbieber@example.com",
     "name": {
-      "firstName": "Justin",
       "lastName": "Bieber"
     },
     "status": "active",
     "role": "customer",
     "password": "justin123",
-    "phone": "0956789012",
-    "dateOfBirth": "1994-03-01T00:00:00.000Z",
-    "gender": "male",
-    "address": [
-      {
-        "text": "London, Ontario, Canada",
-        "isDefault": true
-      }
-    ]
+    "phone": "0956789012"
   },
   {
     "mail": "arianagrande@example.com",
     "name": {
-      "firstName": "Ariana",
-      "lastName": "Grande"
+      "firstName": "Ariana"
     },
     "status": "active",
     "role": "customer",
@@ -192,8 +252,89 @@
   },
   {
     "mail": "neymar@example.com",
-    "status": "active",
+    "status": "inactive",
     "role": "customer",
     "password": "neymar123"
+  },
+  {
+    "mail": "tduy@example.com",
+    "name": {
+      "firstName": "Duy",
+      "lastName": "Tran Hoang"
+    },
+    "status": "inactive",
+    "role": "customer",
+    "password": "duy123",
+    "phone": "0918332211",
+    "dateOfBirth": "1996-11-22T00:00:00.000Z",
+    "gender": "male",
+    "banned": {
+      "reason": "Suspicious account activity",
+      "admin": "trung4n@example.com"
+    },
+    "tickets": [
+      { "description": "Delivery took too long" },
+      { "description": "Unauthorized transactions" }
+    ]
+  },
+  {
+    "mail": "hthanh@example.com",
+    "name": {
+      "firstName": "Thanh",
+      "lastName": "Ho Thuy"
+    },
+    "status": "inactive",
+    "role": "customer",
+    "password": "thanh123",
+    "gender": "female",
+    "banned": {
+      "reason": "Suspicious account activity",
+      "admin": "admin@example.com"
+    }
+  },
+  {
+    "mail": "pnhan@example.com",
+    "name": {
+      "firstName": "Nhan",
+      "lastName": "Phan Huu"
+    },
+    "status": "inactive",
+    "role": "customer",
+    "password": "nhan123",
+    "phone": "0939445577",
+    "dateOfBirth": "1990-09-19T00:00:00.000Z",
+    "gender": "male",
+    "banned": {
+      "reason": "Using prohibited content",
+      "admin": "ronaldo@example.com"
+    }
+  },
+  {
+    "mail": "lthao@example.com",
+    "name": {
+      "firstName": "Thao",
+      "lastName": "Le Thi"
+    },
+    "status": "inactive",
+    "role": "customer",
+    "password": "thao123",
+    "gender": "female",
+    "banned": {
+      "reason": "Violation of marketplace rules",
+      "admin": "messi@example.com"
+    }
+  },
+  {
+    "mail": "kphuc@example.com",
+    "status": "inactive",
+    "role": "customer",
+    "password": "phuc123",
+    "dateOfBirth": "1992-04-17T00:00:00.000Z",
+    "gender": "male",
+    "banned": {
+      "reason": "Reported for fraud attempt",
+      "admin": "jack97@example.com"
+    },
+    "tickets": [{ "description": "Received expired product" }]
   }
 ]
