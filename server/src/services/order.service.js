@@ -67,7 +67,6 @@ export const OrderService = {
     const orders = [];
     for (const sellerId of Object.keys(grouped)) {
       const productsForSeller = grouped[sellerId];
-      console.log("HIHIHJI: ", thisUserId);
       const newOrder = await Order.create({
         ownerId: thisUserId,
         shipping: {
