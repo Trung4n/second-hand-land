@@ -47,7 +47,6 @@ export const OrderService = {
     thisUserId
   ) {
     // Extracting Product IDs for setting status
-
     const allProductIds = [];
     Object.values(grouped).forEach((products) => {
       products.forEach((p) => allProductIds.push(p.productId));
@@ -57,10 +56,18 @@ export const OrderService = {
       { $set: { status: "sold" } }
     );
 
+    // Updating Cart Products
+    // Cart Cleaning
+    await Cart.updateMany(
+      { "products.id": { $in: allProductIds } },
+      { $pull: { products: { id: { $in: allProductIds } } } }
+    );
+
     // create Order for each seller
     const orders = [];
     for (const sellerId of Object.keys(grouped)) {
       const productsForSeller = grouped[sellerId];
+      console.log("HIHIHJI: ", thisUserId);
       const newOrder = await Order.create({
         ownerId: thisUserId,
         shipping: {

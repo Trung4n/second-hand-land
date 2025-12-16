@@ -43,7 +43,7 @@ export const ProductService = {
     if (status && thisUserRole === "admin") product.status = status;
 
     // Cart Cleaning
-    const INVALID_STATUSES = ["pending", "rejected", "disabled"];
+    const INVALID_STATUSES = ["pending", "rejected"];
     if (INVALID_STATUSES.includes(product.status)) {
       await Cart.updateMany(
         { "products.id": product._id },
