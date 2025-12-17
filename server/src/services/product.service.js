@@ -2,24 +2,35 @@ import { Product } from "../models/product.model.js";
 import { AppError } from "../utils/AppError.js";
 import { User } from "../models/user.model.js";
 import { Cart } from "../models/cart.model.js";
+import { CloudinaryService } from "./cloudinary.service.js";
 
 export const ProductService = {
   async getProductById(id) {
-    const product = await Product.findById(id).populate("createdBy", "name _id");
+    // tra populate category name tu category id
+    const product = await Product.findById(id)
+      .populate("createdBy", "name _id")
+      .populate("categoryId", "name");
     if (!product) {
       throw new AppError("Product not found", 404);
     }
+
+    let urlCheck = product.imagePublicId;
+    if (urlCheck.startsWith("http") === false)
+      product.imagePublicId = CloudinaryService.generateSignedUrl(product.imagePublicId);
     return product;
   },
 
-  async createProduct({ createdBy, name, description, price, salePrice, images }) {
+  async createProduct({ createdBy, categoryId, name, description, price, salePrice, images }) {
+    const imagePublicId = images[0].url;
+    console.log(imagePublicId);
     const newProduct = new Product({
       createdBy,
       name,
+      categoryId,
       description,
       price,
       salePrice,
-      images,
+      imagePublicId,
     });
     await newProduct.save();
     return newProduct;

@@ -24,7 +24,7 @@ export const getProduct = asyncHandler(async (req, res) => {
  *       - The 'status' field defaults to "pending" (check it out)
  */
 export const createProduct = asyncHandler(async (req, res) => {
-  const { name, description, price } = req.body;
+  const { name, categoryId, description, price } = req.body;
   const getPrice = Number(price);
   let salePrice = undefined;
   if (req.body.salePrice) {
@@ -53,6 +53,7 @@ export const createProduct = asyncHandler(async (req, res) => {
   const newProduct = await ProductService.createProduct({
     createdBy,
     name: name,
+    categoryId: categoryId,
     description: description,
     price: getPrice,
     salePrice,

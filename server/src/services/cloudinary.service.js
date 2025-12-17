@@ -42,10 +42,26 @@ export const CloudinaryService = {
     }
   },
 
-  generateSignedUrl(publicId, expiresInSeconds = 3600) {
-    // expires_at = UNIX timestamp
-    const expiresAt = Math.floor(Date.now() / 1000) + expiresInSeconds;
+  // generateSignedUrl(publicId, expiresInSeconds = 3600) {
+  //   // expires_at = UNIX timestamp
+  //   const expiresAt = Math.floor(Date.now() / 1000) + expiresInSeconds;
 
+  //   return cloudinary.url(publicId, {
+  //     type: "private",
+  //     sign_url: true,
+  //     secure: true,
+  //     expires_at: expiresAt,
+  //   });
+  // },
+
+  generateSignedUrl(publicId, expiresInSeconds = 3600) {
+    // Seeding
+    if (!publicId.includes("/")) {
+      return cloudinary.url(publicId, { secure: true });
+    }
+
+    // Uploading
+    const expiresAt = Math.floor(Date.now() / 1000) + expiresInSeconds;
     return cloudinary.url(publicId, {
       type: "private",
       sign_url: true,
