@@ -1,100 +1,146 @@
+import mongoose from "mongoose";
+
 import { Product } from "../models/product.model.js";
-import { AppError } from "../utils/AppError.js";
-import { User } from "../models/user.model.js";
 import { Cart } from "../models/cart.model.js";
 import { Order } from "../models/order.model.js";
+import { Wallet } from "../models/wallet.model.js";
+import { ProviderService } from "./provider.service.js";
+
+import { AppError } from "../utils/AppError.js";
 
 export const OrderService = {
-  async getProductById(id) {
-    const product = await Product.findById(id).populate("createdBy", "name _id");
-    if (!product) {
-      throw new AppError("Product not found", 404);
-    }
-    const uid = product.createdBy;
-    const cus = await User.findById(uid);
-    return product;
-  },
+  async create(userId, products, deliveryAddress) {
+    const session = await mongoose.startSession();
+    session.startTransaction();
 
-  async groupProductsBySeller(products) {
-    const grouped = {};
-
-    products.forEach((p) => {
-      const sellerId = p.id.createdBy.toString();
-      if (!grouped[sellerId]) {
-        grouped[sellerId] = [];
+    try {
+      // group by seller
+      const ordersBySeller = {};
+      for (const p of products) {
+        const sellerId = p.createdBy.toString();
+        if (!ordersBySeller[sellerId]) ordersBySeller[sellerId] = [];
+        ordersBySeller[sellerId].push(p.id);
       }
-      grouped[sellerId].push({
-        productId: p.id._id,
-        name: p.id.name,
-        price: p.id.price,
-        description: p.id.description,
-        imagePublicId: p.id.imagePublicId,
-        images: p.id.images,
-      });
-    });
 
-    return grouped;
+      let grandTotal = 0;
+      const createdOrders = [];
+
+      for (const sellerId in ordersBySeller) {
+        // re-fetch product
+        const dbProducts = await Product.find({
+          _id: { $in: ordersBySeller[sellerId] },
+          status: "active",
+        })
+          .populate("createdBy", "address")
+          .session(session);
+
+        if (dbProducts.length !== ordersBySeller[sellerId].length) {
+          throw new AppError("Some products are no longer available", 400);
+        }
+
+        const subtotal = dbProducts.reduce((s, p) => s + p.price, 0);
+        const { providerId, shippingFee } = await ProviderService.calculateShippingFee(subtotal);
+
+        const total = subtotal + shippingFee;
+        grandTotal += total;
+
+        const productObj = dbProducts[0].toObject();
+        const pickupAddress = productObj.createdBy.address;
+
+        // create order
+        const [order] = await Order.create(
+          [
+            {
+              ownerId: userId,
+              products: dbProducts.map((p) => ({ id: p._id })),
+              subtotal,
+              shipping: {
+                providerId,
+                pickupAddress: pickupAddress,
+                deliveryAddress: deliveryAddress,
+                fee: shippingFee,
+              },
+            },
+          ],
+          { session }
+        );
+
+        createdOrders.push(order);
+
+        // mark product sold
+        await Product.updateMany(
+          { _id: { $in: dbProducts.map((p) => p._id) } },
+          { status: "sold" },
+          { session }
+        );
+
+        // credit seller wallet (no escrow)
+        await Wallet.findOneAndUpdate(
+          { userId: sellerId },
+          { $inc: { balance: subtotal } },
+          { session, upsert: true }
+        );
+      }
+
+      // deduct wallet (atomic)
+      const wallet = await Wallet.findOneAndUpdate(
+        { userId, balance: { $gte: grandTotal } },
+        { $inc: { balance: -grandTotal } },
+        { session, new: true }
+      );
+
+      if (!wallet) throw new AppError("Insufficient balance", 400);
+
+      // remove cart
+      await Cart.updateOne(
+        { userId },
+        { $pull: { products: { id: { $in: products.map((p) => p.id) } } } },
+        { session }
+      );
+
+      await session.commitTransaction();
+      return createdOrders;
+    } catch (err) {
+      await session.abortTransaction();
+      throw err;
+    } finally {
+      session.endSession();
+    }
   },
 
-  async createOrder(
-    grouped,
-    thisUserCart,
-    providerId,
-    pickupAddress,
-    deliveryAddress,
-    expectedDeliveryDate,
-    actualDeliveryDate,
-    thisUserId
-  ) {
-    // Extracting Product IDs for setting status
+  async getList(user, page, limit, status) {
+    const skip = (page - 1) * limit;
+    const filter = {};
 
-    const allProductIds = [];
-    Object.values(grouped).forEach((products) => {
-      products.forEach((p) => allProductIds.push(p.productId));
-    });
-    await Product.updateMany(
-      { _id: { $in: allProductIds }, status: "active" },
-      { $set: { status: "sold" } }
-    );
-
-    // create Order for each seller
-    const orders = [];
-    for (const sellerId of Object.keys(grouped)) {
-      const productsForSeller = grouped[sellerId];
-      const newOrder = await Order.create({
-        ownerId: thisUserId,
-        shipping: {
-          providerId,
-          pickupAddress,
-          deliveryAddress,
-          expectedDeliveryDate,
-          actualDeliveryDate,
-        },
-        products: productsForSeller.map((p) => ({ id: p.productId.toString() })),
-        status: "pending",
-      });
-      orders.push(newOrder);
+    // role-based filter
+    if (user.role === "customer") {
+      filter.ownerId = user.id;
     }
 
-    thisUserCart.products = [];
-    await thisUserCart.save();
+    if (status) {
+      filter.status = status;
+    }
 
-    return orders;
-  },
+    const [orders, total] = await Promise.all([
+      Order.find(filter)
+        .populate("products.id", "name price imagePublicId")
+        .populate("shipping.providerId", "name")
+        .sort({ createdAt: 1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
 
-  async getOrdersByUserId(thisUserId) {
-    const orders = await Order.find({ ownerId: thisUserId }).populate(
-      "products.id",
-      "name description price imagePublicId"
-    );
-    return orders;
-  },
+      Order.countDocuments(filter),
+    ]);
 
-  async getAllOrders() {
-    const orders = await Order.find().populate(
-      "products.id",
-      "name description price imagePublicId"
-    );
-    return orders;
+    return {
+      orders: orders,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
   },
 };

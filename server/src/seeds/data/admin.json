@@ -4,7 +4,8 @@
     "name": { "firstName": "An", "lastName": "Nguyen Trung" },
     "password": "111",
     "status": "active",
-    "role": "admin"
+    "role": "admin",
+    "avatarPublicId": "images/1766138072354_fzvo5w"
   },
   {
     "mail": "admin_system@example.com",

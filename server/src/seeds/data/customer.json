@@ -8,7 +8,8 @@
     "phone": "0123456789",
     "dateOfBirth": "2005-02-17T00:00:00.000Z",
     "gender": "female",
-    "address": "Hoa Lu Ward, Pleiku City, Gia Lai Province, Vietnam"
+    "address": "Hoa Lu Ward, Pleiku City, Gia Lai Province, Vietnam",
+    "avatarPublicId": "images/1766138247042_qu0nbc"
   },
   {
     "mail": "tkiet@example.com",
@@ -19,7 +20,8 @@
     "phone": "0987654321",
     "dateOfBirth": "2000-06-12T00:00:00.000Z",
     "gender": "male",
-    "address": "Ward 7, Tuy Hoa City, Phu Yen Province, Vietnam"
+    "address": "Ward 7, Tuy Hoa City, Phu Yen Province, Vietnam",
+    "avatarPublicId": "images/1766138389313_t5dwbh"
   },
   {
     "mail": "qkiet@example.com",
@@ -30,7 +32,8 @@
     "phone": "0911223344",
     "dateOfBirth": "1998-09-05T00:00:00.000Z",
     "gender": "male",
-    "address": "Ward 1, Vinh Long City, Vinh Long Province, Vietnam"
+    "address": "Ward 1, Vinh Long City, Vinh Long Province, Vietnam",
+    "avatarPublicId": "images/1766138389313_t5dwbh"
   },
   {
     "mail": "hkien@example.com",
@@ -41,7 +44,8 @@
     "phone": "0909876543",
     "dateOfBirth": "1997-03-15T00:00:00.000Z",
     "gender": "male",
-    "address": "Ward 5, Ca Mau City, Ca Mau Province, Vietnam"
+    "address": "Ward 5, Ca Mau City, Ca Mau Province, Vietnam",
+    "avatarPublicId": "images/1766138389313_t5dwbh"
   },
   {
     "mail": "ronaldo@example.com",
@@ -52,7 +56,8 @@
     "phone": "0912345678",
     "dateOfBirth": "1985-02-05T00:00:00.000Z",
     "gender": "male",
-    "address": "Funchal City, Madeira Island, Portugal"
+    "address": "Funchal City, Madeira Island, Portugal",
+    "avatarPublicId": "images/1766138550356_c5p02w"
   },
   {
     "mail": "messi@example.com",
@@ -63,7 +68,8 @@
     "phone": "0923456789",
     "dateOfBirth": "1987-06-24T00:00:00.000Z",
     "gender": "male",
-    "address": "Rosario City, Santa Fe Province, Argentina"
+    "address": "Rosario City, Santa Fe Province, Argentina",
+    "avatarPublicId": "images/1766138608290_a5bduk"
   },
   {
     "mail": "taylorswift@example.com",
@@ -74,7 +80,8 @@
     "phone": "0934567890",
     "dateOfBirth": "1989-12-13T00:00:00.000Z",
     "gender": "female",
-    "address": "Reading City, Berks County, Pennsylvania, United States"
+    "address": "Reading City, Berks County, Pennsylvania, United States",
+    "avatarPublicId": "images/1766138666207_d9iuud"
   },
   {
     "mail": "sontung@example.com",
@@ -85,7 +92,8 @@
     "phone": "0945678901",
     "dateOfBirth": "1994-07-05T00:00:00.000Z",
     "gender": "male",
-    "address": "Quynh Phu District, Thai Binh Province, Vietnam"
+    "address": "Quynh Phu District, Thai Binh Province, Vietnam",
+    "avatarPublicId": "images/1766138732622_vbghyd"
   },
   {
     "mail": "justinbieber@example.com",
