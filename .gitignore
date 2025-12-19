@@ -1,6 +1,8 @@
 .vscode
 node_modules
 package-lock.json
-server/.env
+pnpm-lock.yaml
+.env
 tmp
 .idea/
+
