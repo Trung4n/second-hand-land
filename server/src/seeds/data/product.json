@@ -36,15 +36,6 @@
     "categoryName": "Computers"
   },
   {
-    "name": "CR7 Signed Football Boots",
-    "description": "Exclusive limited edition Nike Mercurial boots signed by Cristiano Ronaldo himself.",
-    "price": 5000,
-    "imagePublicId": "cr7boot_pwpeyj",
-    "status": "active",
-    "createdBy": "ronaldo@example.com",
-    "categoryName": "Sports Equipment"
-  },
-  {
     "name": "Inter Miami Home Jersey 2024",
     "description": "Authentic pink home jersey of Inter Miami CF, number 10 Messi printed on the back.",
     "price": 180,
@@ -81,15 +72,6 @@
     "categoryName": "Clothing"
   },
   {
-    "name": "Logitech MX Master 3S Mouse",
-    "description": "High-precision wireless mouse with quiet clicks and an 8K DPI sensor for any surface.",
-    "price": 99,
-    "imagePublicId": "logit_fkedh9",
-    "status": "active",
-    "createdBy": "thu@example.com",
-    "categoryName": "Computers"
-  },
-  {
     "name": "Samsung Odyssey G9 Monitor",
     "description": "49-inch curved gaming monitor with 240Hz refresh rate and 1ms response time.",
     "price": 1100,
@@ -99,15 +81,6 @@
     "categoryName": "Computers"
   },
   {
-    "name": "Kindle Paperwhite Signature Ed",
-    "description": "32GB e-reader with wireless charging and auto-adjusting front light.",
-    "price": 189,
-    "imagePublicId": "papsied_vhlheb",
-    "status": "active",
-    "createdBy": "qkiet@example.com",
-    "categoryName": "Books"
-  },
-  {
     "name": "Dyson V15 Detect Vacuum",
     "description": "Powerful cordless vacuum with laser illumination to reveal microscopic dust.",
     "price": 749,
@@ -115,15 +88,6 @@
     "status": "active",
     "createdBy": "hkien@example.com",
     "categoryName": "Home Appliances"
-  },
-  {
-    "name": "Adidas X Crazyfast Boots",
-    "description": "Lightweight speed boots designed for ultimate agility on firm ground.",
-    "price": 220,
-    "imagePublicId": "adixc_k0cayz",
-    "status": "active",
-    "createdBy": "messi@example.com",
-    "categoryName": "Footwear"
   },
   {
     "name": "1989 (Taylor's Version) Vinyl",

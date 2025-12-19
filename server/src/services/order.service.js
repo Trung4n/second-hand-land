@@ -30,7 +30,9 @@ export const OrderService = {
         const dbProducts = await Product.find({
           _id: { $in: ordersBySeller[sellerId] },
           status: "active",
-        }).session(session);
+        })
+          .populate("createdBy", "address")
+          .session(session);
 
         if (dbProducts.length !== ordersBySeller[sellerId].length) {
           throw new AppError("Some products are no longer available", 400);
@@ -42,6 +44,9 @@ export const OrderService = {
         const total = subtotal + shippingFee;
         grandTotal += total;
 
+        const productObj = dbProducts[0].toObject();
+        const pickupAddress = productObj.createdBy.address;
+
         // create order
         const [order] = await Order.create(
           [
@@ -51,8 +56,8 @@ export const OrderService = {
               subtotal,
               shipping: {
                 providerId,
-                pickupAddress: dbProducts[0].address,
-                deliveryAddress,
+                pickupAddress: pickupAddress,
+                deliveryAddress: deliveryAddress,
                 fee: shippingFee,
               },
             },
@@ -129,7 +134,7 @@ export const OrderService = {
     ]);
 
     return {
-      data: orders,
+      orders: orders,
       pagination: {
         page,
         limit,

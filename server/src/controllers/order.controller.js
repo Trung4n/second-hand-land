@@ -5,9 +5,9 @@ export const createOrder = asyncHandler(async (req, res) => {
   const userId = req.user.sub;
   // products is array:
   // [{id: ..., createdBy: ..., price: ..., address:...},...] (address of createdBy)
-  const { products, pickupAddress } = req.body;
+  const { products, deliveryAddress } = req.body;
 
-  const result = await OrderService.create(userId, products, pickupAddress);
+  const result = await OrderService.create(userId, products, deliveryAddress);
 
   return res.status(200).json({
     message: "Create order successfully",

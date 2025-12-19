@@ -1,0 +1,21 @@
+[
+  {
+    "orderOwnerEmail": "thu@example.com",
+    "products": [
+      {
+        "productName": "Team Wang Design Hoodie",
+        "productOwnerEmail": "jacksonwang@example.com"
+      }
+    ],
+    "subtotal": 150,
+    "status": "completed",
+    "shipping": {
+      "providerName": "FastExpress",
+      "pickupAddress": "Kowloon District, Hong Kong",
+      "deliveryAddress": "Hoa Lu Ward, Pleiku City, Gia Lai Province, Vietnam",
+      "expectedDeliveryDate": "2025-12-25T10:22:57.104+00:00",
+      "actualDeliveryDate": "2025-12-26T10:22:57.104+00:00",
+      "fee": 10
+    }
+  }
+]
